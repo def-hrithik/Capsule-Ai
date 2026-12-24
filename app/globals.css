@@ -1,26 +1,169 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* Light theme — Default */
 :root {
-  --background: #ffffff;
+  --radius: 0.75rem;
+
+  --background: #FAFAF9;
+  --surface: #FFFFFF;
+  --surface-secondary: #F5F5F4;
+  --surface-elevated: #FFFFFF;
+
+  --border: #E7E5E4;
+  --border-strong: #D6D3D1;
+
   --foreground: #171717;
+  --foreground-secondary: #5F5F5A;
+  --muted: #858580;
+
+  --primary: #2F5BEA;
+  --primary-hover: #2449C7;
+  --primary-foreground: #FFFFFF;
+
+  --success: #15856D;
+  --warning: #A86F17;
+  --error: #C74646;
+
+  /* shadcn/ui semantic bridge */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--surface-secondary);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--surface-secondary);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--error);
+  --input: var(--border-strong);
+  --ring: var(--primary);
+}
+
+/* Dark theme */
+.dark {
+  --background: #0C0C0C;
+  --surface: #141414;
+  --surface-secondary: #1A1A1A;
+  --surface-elevated: #202020;
+
+  --border: #262626;
+  --border-strong: #383838;
+
+  --foreground: #EDEDED;
+  --foreground-secondary: #A3A3A3;
+  --muted: #737373;
+
+  --primary: #8AA4FF;
+  --primary-hover: #A1B5FF;
+  --primary-foreground: #0C0C0C;
+
+  --success: #35C9A5;
+  --warning: #F4B860;
+  --error: #F07178;
+
+  /* shadcn/ui semantic bridge */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--surface-secondary);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--surface-secondary);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--error);
+  --input: var(--border-strong);
+  --ring: var(--primary);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-elevated: var(--surface-elevated);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-text-muted: var(--muted);
+
+  /* Keep shadcn bg-muted / text-muted-foreground mapped cleanly */
+  --color-muted: var(--surface-secondary);
+  --color-muted-foreground: var(--foreground-secondary);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.167);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: clamp(1rem, 0.96rem + 0.16vw, 1.125rem);
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading tracking-tight text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.text-hero {
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.text-section-heading {
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
 }

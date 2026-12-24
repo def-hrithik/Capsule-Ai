@@ -6,11 +6,7 @@ import { cn } from "cn";
 import { Container } from "@/components/shared/Container";
 import { buttonVariants } from "@/components/ui/button";
 import { HERO_CONTENT } from "@/content/landing-page";
-import {
-  MOTION_DURATION,
-  MOTION_EASE,
-  MOTION_STAGGER,
-} from "@/lib/motion";
+import { MOTION_DURATION, MOTION_EASE, MOTION_STAGGER } from "@/lib/motion";
 
 export function Hero() {
   const { preview } = HERO_CONTENT;
@@ -19,11 +15,11 @@ export function Hero() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative w-full scroll-mt-20 border-b border-border bg-background py-16 md:py-[88px] lg:py-28"
+      className="relative w-full scroll-mt-20 border-b border-border bg-background py-16 md:py-22 lg:py-28"
     >
       <Container>
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-12">
-          <div className="flex min-w-0 flex-col items-start gap-6 lg:col-span-6">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+          <div className="flex min-w-0 flex-col items-start gap-5 lg:col-span-6">
             <m.h1
               id="hero-heading"
               initial={{ opacity: 0, y: 16 }}
@@ -45,7 +41,7 @@ export function Hero() {
                 delay: MOTION_STAGGER.hero,
                 ease: MOTION_EASE,
               }}
-              className="max-w-xl text-base text-foreground-secondary sm:text-lg"
+              className="max-w-lg text-base text-foreground-secondary sm:text-lg"
             >
               {HERO_CONTENT.supportingText}
             </m.p>
@@ -95,9 +91,8 @@ export function Hero() {
               aria-label="Example Context Capsule preview"
               className="overflow-hidden rounded-[12px] border border-border bg-surface"
             >
-              {/* Capsule Header */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-secondary px-5 py-3.5">
-                <div className="flex min-w-0 items-center gap-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface-secondary px-5 py-3">
+                <div className="flex min-w-0 items-center gap-2">
                   <span className="font-mono text-[13px] font-medium text-foreground">
                     {preview.projectName}
                   </span>
@@ -110,17 +105,16 @@ export function Hero() {
                 </span>
               </div>
 
-              {/* Capsule Body */}
               <div className="divide-y divide-border">
-                <div className="px-5 py-3.5">
-                  <div className="mb-2 font-mono text-[13px] text-text-muted">
+                <div className="px-5 py-3">
+                  <div className="mb-1.5 font-mono text-[13px] text-text-muted">
                     architecture
                   </div>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {preview.architecture.map((entry) => (
                       <div
                         key={entry.key}
-                        className="rounded-md border border-border bg-background px-3 py-2 font-mono text-[13px]"
+                        className="rounded-md border border-border bg-background px-3 py-1.5 font-mono text-[13px]"
                       >
                         <span className="text-text-muted">{entry.key}: </span>
                         <span className="text-foreground">{entry.value}</span>
@@ -129,11 +123,11 @@ export function Hero() {
                   </div>
                 </div>
 
-                <div className="px-5 py-3.5">
-                  <div className="mb-2 font-mono text-[13px] text-text-muted">
+                <div className="px-5 py-3">
+                  <div className="mb-1.5 font-mono text-[13px] text-text-muted">
                     technical_decisions
                   </div>
-                  <ul className="space-y-1.5 text-sm text-foreground">
+                  <ul className="space-y-1 text-sm text-foreground">
                     {preview.decisions.map((item) => (
                       <li key={item} className="flex items-start gap-2">
                         <span
@@ -147,15 +141,15 @@ export function Hero() {
                 </div>
 
                 <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
-                  <div className="px-5 py-3.5">
-                    <div className="mb-2 font-mono text-[13px] text-text-muted">
+                  <div className="px-5 py-3">
+                    <div className="mb-1.5 font-mono text-[13px] text-text-muted">
                       current_tasks
                     </div>
-                    <ul className="space-y-2 text-sm">
+                    <ul className="space-y-1.5 text-sm">
                       {preview.openTasks.map((task) => (
                         <li
                           key={task.label}
-                          className="flex flex-col gap-0.5 text-foreground"
+                          className="flex flex-col text-foreground"
                         >
                           <span>{task.label}</span>
                           <span className="font-mono text-[13px] text-success">
@@ -166,23 +160,17 @@ export function Hero() {
                     </ul>
                   </div>
 
-                  <div className="px-5 py-3.5">
-                    <div className="mb-2 font-mono text-[13px] text-text-muted">
+                  <div className="px-5 py-3">
+                    <div className="mb-1.5 font-mono text-[13px] text-text-muted">
                       conventions
                     </div>
-                    <ul className="space-y-1.5 text-sm text-foreground-secondary">
+                    <ul className="space-y-1 text-sm text-foreground-secondary">
                       {preview.conventions.map((conv) => (
                         <li key={conv}>{conv}</li>
                       ))}
                     </ul>
                   </div>
                 </div>
-              </div>
-
-              {/* Capsule Footer */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-surface-secondary px-5 py-2.5 font-mono text-[13px] text-text-muted">
-                <span>{preview.schemaVersion}</span>
-                <span>JSON · Markdown export</span>
               </div>
             </div>
           </m.div>

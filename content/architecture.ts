@@ -6,204 +6,192 @@ export interface ArchitectureNode {
   readonly status: "implemented" | "planned";
 }
 
-export interface StackEntry {
-  readonly layer: string;
-  readonly technologies: string;
-  readonly status: "Implemented" | "Planned (docs)";
-  readonly evidence: string;
-}
-
-export interface EngineeringChallenge {
-  readonly title: string;
-  readonly problem: string;
-  readonly approach: string;
-  readonly why: string;
-  readonly tradeoff: string;
+export interface StackGroup {
+  readonly category: "Frontend" | "Backend" | "Database" | "AI / retrieval" | "Infrastructure";
+  readonly status: "Implemented" | "Planned";
+  readonly items: string;
   readonly source: string;
 }
 
-export interface PrivacyRow {
-  readonly category: "Implemented today" | "Planned protections" | "Unverified / not yet implemented";
-  readonly badgeVariant: "default" | "secondary" | "outline";
-  readonly items: readonly {
-    readonly title: string;
-    readonly detail: string;
-  }[];
+export interface EngineeringDecision {
+  readonly id: string;
+  readonly title: string;
+  readonly problem: string;
+  readonly approach: string;
+  readonly tradeoff: string;
+  readonly detail: string;
+  readonly source: string;
+}
+
+export type ImplementationStatus =
+  | "Implemented"
+  | "In progress"
+  | "Planned"
+  | "Not verified";
+
+export interface StatusItem {
+  readonly capability: string;
+  readonly status: ImplementationStatus;
+  readonly scope: string;
 }
 
 export const ENGINEERING_CONTENT = {
-  eyebrow: "Engineering & Architecture",
-  title: "Designed as a contract-first modular monolith.",
-  description:
-    "The repository currently ships the Next.js 16 frontend shell and landing experience alongside full API, database, and AI engine specifications.",
+  title: "Built around structured, reusable memory.",
+  subtitle:
+    "A contract-first modular monolith: frontend shell implemented today, backend and storage specified in docs/.",
   architectureNodes: [
     {
       id: "web",
       layer: "Client",
       name: "Next.js 16 Web App",
-      detail: "App Router, React 19, TypeScript strict, Tailwind v4, Base UI",
+      detail: "App Router, React 19, TypeScript, Tailwind v4",
       status: "implemented",
     },
     {
       id: "ext",
       layer: "Client (Phase 5)",
       name: "Chrome Extension (MV3)",
-      detail: "Side panel + service worker + on-click composer inject",
+      detail: "Side panel + click-only composer inject",
       status: "planned",
     },
     {
       id: "api",
-      layer: "Backend API",
-      name: "FastAPI Modular Monolith",
-      detail: "REST /api/v1, Bearer JWT / API tokens, idempotency, rate limits",
+      layer: "API Contract",
+      name: "FastAPI (/api/v1)",
+      detail: "Bearer auth, idempotency, rate limits",
       status: "planned",
     },
     {
       id: "engine",
-      layer: "AI Pipeline",
-      name: "Parser → Chunker → Extractor → Compressor",
-      detail: "Strict Pydantic schema, excerpt check, hybrid retriever, renderer",
+      layer: "AI Engine",
+      name: "Parser → Extractor → Compressor",
+      detail: "Schema validation, excerpt check, retriever",
       status: "planned",
     },
     {
       id: "db",
-      layer: "Persistence",
+      layer: "Storage",
       name: "PostgreSQL 17 + pgvector",
-      detail: "HNSW cosine index, FTS ts_rank_cd, immutable capsule_versions",
+      detail: "HNSW vectors, FTS, immutable versions",
       status: "planned",
     },
     {
       id: "providers",
       layer: "Adapters",
-      name: "Provider Boundary",
-      detail: "Isolated adapters for OpenAI and Gemini SDKs + FakeProvider",
+      name: "OpenAI & Gemini Providers",
+      detail: "Isolated SDK adapters + FakeProvider",
       status: "planned",
     },
   ] satisfies readonly ArchitectureNode[],
   stack: [
     {
-      layer: "Frontend (Active Repo)",
-      technologies: "Next.js 16.3.4, React 19.2.8, TypeScript 5, Tailwind CSS v4, Motion 15, Zod 4",
+      category: "Frontend",
       status: "Implemented",
-      evidence: "package.json",
+      items: "Next.js 16.3.4, React 19.2.8, TypeScript 5, Tailwind CSS v4, Motion 15, Base UI",
+      source: "package.json",
     },
     {
-      layer: "Backend API (Spec)",
-      technologies: "Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.0 async (asyncpg), Alembic",
-      status: "Planned (docs)",
-      evidence: "docs/BACKEND.md",
+      category: "Backend",
+      status: "Planned",
+      items: "Python 3.11+, FastAPI, Pydantic v2, SQLAlchemy 2.0 async (asyncpg), Alembic",
+      source: "docs/BACKEND.md",
     },
     {
-      layer: "Storage & Vector Index (Spec)",
-      technologies: "PostgreSQL 17, pgvector ≥ 0.8 (1536-dim HNSW), PostgreSQL FTS",
-      status: "Planned (docs)",
-      evidence: "docs/DATABASE.md",
+      category: "Database",
+      status: "Planned",
+      items: "PostgreSQL 17, pgvector ≥ 0.8 (1536-dim HNSW cosine + English FTS)",
+      source: "docs/DATABASE.md",
     },
     {
-      layer: "LLM & Token Tooling (Spec)",
-      technologies: "tiktoken (o200k_base), google-genai, openai SDKs behind provider adapters",
-      status: "Planned (docs)",
-      evidence: "docs/BACKEND.md §5",
+      category: "AI / retrieval",
+      status: "Planned",
+      items: "tiktoken (o200k_base), google-genai, openai SDKs, hybrid vector + keyword ranker",
+      source: "docs/BACKEND.md §4–5",
     },
-  ] satisfies readonly StackEntry[],
-  challenges: [
     {
-      title: "1. Verbatim Provenance & Hallucination Guardrails",
+      category: "Infrastructure",
+      status: "Implemented",
+      items: "pnpm 12.29.0 (active); Docker Compose, Vercel, Render/Railway/Fly.io (planned)",
+      source: "pnpm-lock.yaml · docs/SYSTEM_ARCHITECTURE.md",
+    },
+  ] satisfies readonly StackGroup[],
+  decisions: [
+    {
+      id: "provenance",
+      title: "1. Verbatim Excerpt Provenance",
       problem:
-        "LLMs extracting project memories from long threads can paraphrase inaccurately or invent decisions that never happened.",
+        "LLMs extracting project memories can paraphrase inaccurately or invent decisions.",
       approach:
-        "Require strict Pydantic structured output with message_index and verbatim excerpt, then verify programmatically that the excerpt exists in that message.",
-      why:
-        "If an excerpt fails verification, the server clears source and caps confidence at 0.5 for human review instead of silently trusting the model.",
+        "Require message_index and verbatim excerpt in strict Pydantic output, then verify substring presence.",
       tradeoff:
-        "Adds a post-extraction verification pass and up to one schema-repair retry per chunk, trading slight latency for factual traceability.",
-      source: "docs/BACKEND.md §4.3",
+        "Adds a post-extraction check and one repair retry per chunk for factual traceability.",
+      detail:
+        "Unmatched excerpts clear source to null and cap confidence at 0.5 so engineers spot unverified items during review before saving a version.",
+      source: "BACKEND.md §4.3",
     },
     {
-      title: "2. Immutable Capsule Versions & Hybrid Retrieval",
+      id: "immutability",
+      title: "2. Immutable Capsule Versions",
       problem:
-        "Editing project memories over time can silently mutate what an older capsule version meant during a later handoff.",
+        "Editing memories later can silently change what an earlier capsule version meant during transfer.",
       approach:
-        "Snapshot payload_json and deterministic Markdown into capsule_versions enforced by a PostgreSQL BEFORE UPDATE trigger, while retrieval ranks only within that version's memory IDs.",
-      why:
-        "Hybrid scoring (0.75 cosine + 0.15 importance + 0.10 keyword) ranks candidates for workflow_intent while reading content strictly from the immutable snapshot.",
+        "Snapshot payload_json and Markdown into capsule_versions blocked from UPDATE by a DB trigger.",
       tradeoff:
-        "Updating content always creates a new version (v2, v3, …) via base_version locking rather than mutating in place, increasing storage slightly for full auditability.",
-      source: "docs/DATABASE.md §4 & §7",
+        "Every edit creates a new version (v2, v3) via base_version locking instead of mutating in place.",
+      detail:
+        "Hybrid retrieval (0.75 cosine + 0.15 importance + 0.10 keyword) ranks IDs only within that snapshot's memory set.",
+      source: "DATABASE.md §4 & §7",
     },
     {
-      title: "3. Faithful-Before-Small Compression & Provider Isolation",
+      id: "faithful",
+      title: "3. Faithful-Before-Small Compression",
       problem:
-        "Aggressive summarization loses hard architectural constraints, while vendor SDK coupling makes switching providers brittle.",
+        "Aggressive summarization strips hard constraints, while vendor SDK coupling hinders switching models.",
       approach:
-        "Compress in three stages (message filler removal → semantic supersession → task scoping) with a strict invariant that active decisions and constraints are never dropped.",
-      why:
-        "Vendor SDKs live solely inside providers/ behind a uniform interface, while capsules serialize as plain JSON and deterministic Markdown.",
+        "Trim filler and superseded items across 3 stages while enforcing an invariant keeping all active decisions.",
       tradeoff:
-        "Capsules prioritize decision completeness over hitting an arbitrary token ceiling, so compression ratios vary with decision density.",
-      source: "docs/SYSTEM_ARCHITECTURE.md §1 & §4",
+        "Capsules prioritize constraint completeness over hitting an arbitrary fixed token target.",
+      detail:
+        "Vendor SDKs stay isolated inside providers/ behind a uniform interface, and capsules serialize as plain JSON and deterministic Markdown.",
+      source: "SYSTEM_ARCHITECTURE.md",
     },
-  ] satisfies readonly EngineeringChallenge[],
+  ] satisfies readonly EngineeringDecision[],
 } as const;
 
-export const PRIVACY_CONTENT = {
-  eyebrow: "Privacy & Security",
-  title: "Clear boundaries on what is built versus planned.",
-  description:
-    "Because the backend and database are not yet implemented in this repository, only client-side static sample rendering exists in code today.",
-  rows: [
+export const BUILT_VS_PLANNED_CONTENT = {
+  title: "What's implemented. What's next.",
+  subtitle:
+    "Clear status based on actual code in the repository versus documented architecture specs.",
+  items: [
     {
-      category: "Implemented today",
-      badgeVariant: "default",
-      items: [
-        {
-          title: "Static local sample data only",
-          detail:
-            "This landing page runs entirely on typed local fixtures. No user conversation is uploaded, persisted, or sent to an LLM.",
-        },
-        {
-          title: "Strict text rendering",
-          detail:
-            "Capsule and transcript views render plain React text without dangerouslySetInnerHTML.",
-        },
-      ],
+      capability: "Landing UI, theme system & interactive example demo",
+      status: "Implemented",
+      scope: "Next.js 16 App Router with local sample data (no live LLM calls)",
     },
     {
-      category: "Planned protections",
-      badgeVariant: "secondary",
-      items: [
-        {
-          title: "Two-stage secret redaction",
-          detail:
-            "Best-effort client-side redaction (lib/redact.ts) and server re-redaction replace API keys, JWTs, PEM keys, and URL credentials with [REDACTED:<kind>].",
-        },
-        {
-          title: "Per-user query isolation & token separation",
-          detail:
-            "HS256 JWTs (web) and SHA-256 hashed cap_ API tokens (extension) scope every repository query by user_id; cross-user IDs return 404.",
-        },
-        {
-          title: "Explicit external LLM transmission",
-          detail:
-            "Running extraction or live transfer (dry_run: false) sends redacted text to OpenAI or Gemini APIs. Dry-run previews and exports make no LLM call.",
-        },
-      ],
+      capability: "ContextCapsule v1.0 contract & 4-stage pipeline design",
+      status: "In progress",
+      scope: "Zod schema & pipeline demo built; /workspace & /transfer routes pending",
     },
     {
-      category: "Unverified / not yet implemented",
-      badgeVariant: "outline",
-      items: [
-        {
-          title: "Database row-level security & retention policy",
-          detail:
-            "Isolation in docs is enforced at the repository query layer rather than PostgreSQL RLS policies, and production retention/deletion SLAs are not yet deployed.",
-        },
-        {
-          title: "Backend auth & live storage",
-          detail:
-            "FastAPI routes, Argon2id password hashing, and PostgreSQL + pgvector tables are specified in docs/ but have not been built in code yet.",
-        },
-      ],
+      capability: "Two-stage secret redaction & per-user query isolation",
+      status: "Planned",
+      scope: "Client/server regex redaction, HS256 JWT, and cap_ API tokens (docs/BACKEND.md)",
     },
-  ] satisfies readonly PrivacyRow[],
+    {
+      capability: "FastAPI extraction engine, PostgreSQL + pgvector & OpenAI/Gemini adapters",
+      status: "Planned",
+      scope: "Specified in docs/; external LLMs receive redacted text only in live mode",
+    },
+    {
+      capability: "Chrome Extension (Manifest V3 side panel & click inject)",
+      status: "Planned",
+      scope: "Phase 5 specification in docs/IMPLEMENTATION_PLAN.md",
+    },
+    {
+      capability: "PostgreSQL RLS policies, production retention SLA & public license",
+      status: "Not verified",
+      scope: "Not yet specified in code or docs; repo currently marked private",
+    },
+  ] satisfies readonly StatusItem[],
 } as const;

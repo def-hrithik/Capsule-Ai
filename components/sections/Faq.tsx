@@ -15,12 +15,11 @@ export function Faq() {
   return (
     <Section id="faq" variant="default" aria-labelledby="faq-heading">
       <Reveal>
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="min-w-0 lg:col-span-5">
             <SectionHeading
-              eyebrow={FAQ_CONTENT.eyebrow}
               title={FAQ_CONTENT.title}
-              description={FAQ_CONTENT.description}
+              description={FAQ_CONTENT.subtitle}
               headingId="faq-heading"
             />
           </div>

@@ -5,11 +5,10 @@ import { Separator } from "@/components/ui/separator";
 import { SITE_METADATA } from "@/content/landing-page";
 
 const FOOTER_LINKS = [
-  { label: "Live demo", href: "#demo" },
   { label: "Problem", href: "#problem" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Engineering", href: "#engineering" },
-  { label: "Privacy", href: "#privacy" },
+  { label: "Status", href: "#status" },
   { label: "FAQ", href: "#faq" },
 ] as const;
 
@@ -17,9 +16,9 @@ export function Footer() {
   return (
     <footer className="mt-auto w-full border-t border-border bg-surface-secondary">
       <Reveal>
-        <Container className="py-12 md:py-16">
+        <Container className="py-12 md:py-14">
           <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
-            <div className="flex min-w-0 max-w-md flex-col gap-3">
+            <div className="flex min-w-0 max-w-md flex-col gap-2.5">
               <a
                 href="#hero"
                 className="inline-flex min-h-11 w-fit items-center gap-2.5 rounded-md text-[15px] font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -48,15 +47,13 @@ export function Footer() {
             </nav>
           </div>
 
-          <Separator className="my-8" />
+          <Separator className="my-7" />
 
           <div className="flex flex-col items-start justify-between gap-2 text-[13px] text-text-muted sm:flex-row sm:items-center">
             <p>
               &copy; {SITE_METADATA.year} {SITE_METADATA.name}.
             </p>
-            <p className="font-mono">
-              Frontend specification preview · Private repository
-            </p>
+            <p className="font-mono">Private repository</p>
           </div>
         </Container>
       </Reveal>

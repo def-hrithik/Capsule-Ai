@@ -1,127 +1,167 @@
+<div align="center">
+
 # Capsule AI
 
-**A Next.js web application foundation built with React, TypeScript, Tailwind CSS v4, and pnpm.**
+**Switch AI models. Keep your project context.**
+
+Portable, versioned project memory and context compression for multi-model AI workflows.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.3.4-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2.8-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Motion](https://img.shields.io/badge/Motion-15.0.3-0055FF?style=flat-square)](https://motion.dev/)
 [![pnpm](https://img.shields.io/badge/pnpm-12.29.0-F69220?style=flat-square&logo=pnpm&logoColor=white)](https://pnpm.io/)
-[![ESLint](https://img.shields.io/badge/ESLint-9-4B32C3?style=flat-square&logo=eslint&logoColor=white)](https://eslint.org/)
 
-Capsule AI (`capsule-ai`, v`0.1.0`) is currently bootstrapped as a modern Next.js App Router application (`create-next-app`) and standardized on **pnpm** (`12.29.0`) for deterministic, workspace-friendly dependency management.
+[Overview](#project-overview) · [Architecture](#system-architecture) · [Tech Stack](#technology-stack) · [Getting Started](#installation-and-setup) · [API Spec](#api-and-architecture-documentation) · [Roadmap](#roadmap)
+
+</div>
 
 ---
 
 ## Table of Contents
 
 1. [Project Overview](#project-overview)
-2. [Key Features](#key-features)
-3. [Screenshots](#screenshots)
-4. [Technology Stack](#technology-stack)
-5. [System Architecture](#system-architecture)
-6. [Project Structure](#project-structure)
-7. [Prerequisites](#prerequisites)
-8. [Installation & Setup](#installation--setup)
+2. [Problem Statement and Motivation](#problem-statement-and-motivation)
+3. [Key Features](#key-features)
+4. [System Architecture](#system-architecture)
+5. [Technology Stack](#technology-stack)
+6. [How It Works / Workflow](#how-it-works--workflow)
+7. [Project Structure](#project-structure)
+8. [Installation and Setup](#installation-and-setup)
 9. [Environment Variables](#environment-variables)
 10. [Running the Application](#running-the-application)
-11. [Available Scripts](#available-scripts)
-12. [Package Management (pnpm)](#package-management-pnpm)
-13. [Git Workflow](#git-workflow)
-14. [Development Guidelines](#development-guidelines)
-15. [Testing & Deployment](#testing--deployment)
-16. [Troubleshooting](#troubleshooting)
-17. [Contributing](#contributing)
-18. [Roadmap, License & Acknowledgements](#roadmap-license--acknowledgements)
+11. [Package Management (pnpm)](#package-management-pnpm)
+12. [API and Architecture Documentation](#api-and-architecture-documentation)
+13. [Demo and Screenshots](#demo-and-screenshots)
+14. [Roadmap](#roadmap)
+15. [Contributing Guidelines](#contributing-guidelines)
+16. [License and Acknowledgements](#license-and-acknowledgements)
 
 ---
 
 ## Project Overview
 
-### Purpose
-Capsule AI provides the foundational web application shell for building the Capsule AI product using Next.js App Router, React 19, strict TypeScript, and Tailwind CSS v4.
+**Capsule AI** (`capsule-ai`, `v0.1.0`) is designed to convert long, unstructured AI coding and planning conversations into compact, immutable, versioned project snapshots (`ContextCapsule` v1.0) containing project goals, constraints, architecture stack, technical decisions with rationale, open tasks, and coding conventions.
 
-### Problem Statement & Objectives
-At its current stage, the repository establishes a clean, reproducible frontend engineering baseline before domain features are built:
-- Standardize package resolution and installation on **pnpm** (`12.29.0`), replacing `npm` (`package-lock.json` removed in commit `cd9b5d0`).
-- Enforce strict static typing (`tsconfig.json`) and Next.js Core Web Vitals linting (`eslint.config.mjs`).
-- Provide zero-configuration font optimization (`Geist` and `Geist_Mono`) and Tailwind CSS v4 theme tokens ready for UI development.
+### Implementation Status at a Glance
 
-> **Verification Note:** Product-specific domain logic, AI model integrations, backend APIs, authentication, and database schemas have not yet been added to this repository. This document reflects only the verified state of the codebase.
+This repository contains both an **implemented Next.js 16 frontend** and a **complete system specification** inside [`docs/`](./docs/). Claims throughout this document distinguish what exists in code today from what is planned:
 
-### Target Audience
-- Collaborators and frontend/full-stack engineers onboarding onto Capsule AI.
-- Contributors setting up a local development environment with `pnpm`.
-- Future maintainers reviewing project structure, tooling, and conventions.
+| Layer | Current Status | Details |
+| :--- | :--- | :--- |
+| **Landing Page & Interactive Demo** | **Implemented** | Multi-section Next.js 16 App Router UI with light/dark theme support and an interactive 4-stage pipeline simulation using local sample data |
+| **Contract Schemas (Frontend)** | **Implemented** | Strict Zod schemas for `ContextCapsule`, `MemoryItem`, `TaskStatus`, and `SourceProvider` in [`types/capsule.ts`](./types/capsule.ts) |
+| **Workspace & Transfer App Routes** | **Planned** | `/login`, `/workspace`, and `/transfer` flows specified in [`docs/COMPONENTS.md`](./docs/COMPONENTS.md) |
+| **FastAPI Backend & AI Engine** | **Planned** | Modular monolith REST API (`/api/v1`), extraction pipeline, PostgreSQL 17 + `pgvector` storage, and OpenAI/Gemini adapters specified in [`docs/`](./docs/) |
+| **Chrome Extension (MV3)** | **Planned** | Phase 5 side-panel capture and click-only composer injection specified in [`docs/IMPLEMENTATION_PLAN.md`](./docs/IMPLEMENTATION_PLAN.md) |
+
+---
+
+## Problem Statement and Motivation
+
+1. **Decisions get buried:** Critical architectural choices, constraints, and rationales disappear inside multi-thousand-token chat threads full of greetings, dead code, and reversed experiments.
+2. **Tasks get forgotten:** Pending implementation work and open questions drift across sessions without a single source of truth.
+3. **Switching models means repeating yourself:** Moving between ChatGPT, Gemini, Claude, or DeepSeek—or opening a fresh thread when context quality degrades—forces engineers to manually re-explain their entire project.
+
+Capsule AI addresses this with a **"faithful before small"** invariant ([`docs/SYSTEM_ARCHITECTURE.md`](./docs/SYSTEM_ARCHITECTURE.md)): filler and superseded turns are compressed, while active decisions and constraints are never dropped.
 
 ---
 
 ## Key Features
 
-### Implemented (Verified in Codebase)
-- **Next.js App Router Foundation:** Configured with Next.js `16.3.4` and React `19.2.8` (`app/layout.tsx`, `app/page.tsx`).
-- **Strict TypeScript Setup:** TypeScript `^5` (`5.9.3` in lockfile) with `"strict": true`, bundler module resolution, and `@/*` path alias mapping (`tsconfig.json`).
-- **Tailwind CSS v4 Styling Pipeline:** Integrated via `@tailwindcss/postcss` (`postcss.config.mjs`) and `@import "tailwindcss"` (`app/globals.css`), including light/dark CSS custom properties via `prefers-color-scheme`.
-- **Optimized Typography:** Automatic loading and optimization of `Geist` (`--font-geist-sans`) and `Geist_Mono` (`--font-geist-mono`) using `next/font/google` (`app/layout.tsx`).
-- **ESLint 9 Flat Configuration:** Pre-configured with `eslint-config-next/core-web-vitals` and `eslint-config-next/typescript` (`eslint.config.mjs`).
-- **Standardized pnpm Workflow:** Migrated from `npm` to `pnpm` with `pnpm-lock.yaml` (`lockfileVersion: '9.0'`).
+### Implemented in the Repository
+- **Interactive 4-Stage Pipeline Demo (`/#how-it-works`):** Step-by-step client simulation (`Ingest → Extract → Organize → Transfer`) with `Run demo`, `Pause`, `Replay`, `Previous`/`Next` controls, clickable memory-to-source message provenance highlighting, JSON preview toggle, and working `.json` clipboard copy/download.
+- **Editorial Light & Dark Design System:** Light-default (`#FAFAF9`) and dark (`#0C0C0C`) semantic CSS variables in [`app/globals.css`](./app/globals.css), `next-themes` persistence, `Geist` & `Geist_Mono` typography, and `prefers-reduced-motion` support.
+- **Mobile-First Responsive Architecture:** Verified across `360px`–`1440px` viewports with a Base UI `Sheet` mobile drawer, single-step mobile timeline, and `Before`/`After` demo tabs.
+- **Built-vs-Planned Transparency & Engineering Showcase:** Interactive system topology diagram, grouped stack summary, expandable engineering decision cards, and an explicit implementation status matrix.
+- **SEO & Metadata Routes:** Static Open Graph image generation ([`app/opengraph-image.tsx`](./app/opengraph-image.tsx)), vector icon ([`app/icon.svg`](./app/icon.svg)), [`app/robots.ts`](./app/robots.ts), and [`app/sitemap.ts`](./app/sitemap.ts).
 
-### Planned / Not Yet Implemented
-The following capabilities are **not present** in the current repository and remain to be implemented as the project evolves:
-- Capsule AI product UI, custom branding, and updated page metadata (currently default `create-next-app` starter content in `app/layout.tsx` and `app/page.tsx`).
-- API routes (`app/api/` does not exist yet).
-- AI / LLM SDK integrations or external inference services.
-- Database layer, ORM, or data persistence.
-- Authentication and user session management.
-- Automated test suite (unit, integration, or E2E) and CI/CD workflows.
-
----
-
-## Screenshots
-
-No application screenshots currently exist in the repository. Only the default `create-next-app` SVG assets are present in [`public/`](./public/).
-
-Once Capsule AI UI views are implemented, capture screenshots and store them under `public/screenshots/` or `docs/images/` and embed them here using relative Markdown paths.
-
----
-
-## Technology Stack
-
-All technologies and versions below are verified directly against [`package.json`](./package.json) and [`pnpm-lock.yaml`](./pnpm-lock.yaml).
-
-| Category | Technology | Declared Version | Resolved (Lockfile) | Purpose |
-| :--- | :--- | :--- | :--- | :--- |
-| Framework | [Next.js](https://nextjs.org/) | `16.3.4` | `16.3.4` | React full-stack framework (App Router, SSR/SSG, bundling) |
-| UI Library | [React](https://react.dev/) & `react-dom` | `19.2.8` | `19.2.8` | Component rendering and DOM runtime |
-| Language | [TypeScript](https://www.typescriptlang.org/) | `^5` | `5.9.3` | Static type checking (`strict: true`) |
-| Styling | [Tailwind CSS](https://tailwindcss.com/) | `^4` | `4.3.5` | Utility-first CSS framework |
-| CSS Tooling | `@tailwindcss/postcss` | `^4` | `4.3.5` | PostCSS plugin for Tailwind CSS v4 |
-| Linting | [ESLint](https://eslint.org/) & `eslint-config-next` | `^9` / `16.3.4` | `9.39.5` / `16.3.4` | Code quality, Next.js Core Web Vitals, and TS lint rules |
-| Type Definitions | `@types/node`, `@types/react`, `@types/react-dom` | `^20`, `^19`, `^19` | `20.19.43`, `19.3.3`, `19.3.0` | TypeScript ambient declarations |
-| Package Manager | [pnpm](https://pnpm.io/) | `12.29.0` (environment) | `lockfileVersion: '9.0'` | Fast, disk-efficient, strict dependency management |
+### Planned (Specified in `docs/`, Not Yet Implemented in Code)
+- **Two-Stage Secret Redaction:** Best-effort browser (`lib/redact.ts`) and server regex redaction replacing API keys, JWTs, PEM blocks, and URL passwords with `[REDACTED:<kind>]` before persistence.
+- **Multi-Format Conversation Ingestion:** Raw paste, ChatGPT JSON tree traversal, and structured message arrays with SHA-256 deduplication per project.
+- **Chunked AI Extraction & Provenance Verification:** Async background jobs extracting typed memories and verifying verbatim source excerpts against `message_index`.
+- **Immutable Capsule Versioning & Hybrid Retrieval:** PostgreSQL `capsule_versions` protected against `UPDATE` by database triggers, paired with `pgvector` cosine + importance + full-text keyword scoring scoped by `workflow_intent`.
+- **Cross-Provider Transfer & Chrome Extension:** Copyable/downloadable Markdown and JSON handoffs (`dry_run: true`), live API transfer to OpenAI/Gemini (`dry_run: false`), and a Manifest V3 browser extension.
 
 ---
 
 ## System Architecture
 
-At the current bootstrap stage, Capsule AI operates purely as a Next.js App Router frontend application without backend API routes, database connections, authentication layers, or external AI endpoints.
+The full system architecture documented in [`docs/SYSTEM_ARCHITECTURE.md`](./docs/SYSTEM_ARCHITECTURE.md) separates the Next.js frontend (implemented) from the FastAPI backend, AI extraction/compression engine, PostgreSQL + `pgvector` store, and provider adapters (planned):
 
 ```mermaid
 flowchart LR
-    User["Browser Client"] --> Router["Next.js 16.3.4 App Router"]
-    Router --> Layout["app/layout.tsx (RootLayout)"]
-    Layout --> Fonts["next/font/google (Geist & Geist Mono)"]
-    Layout --> Styles["app/globals.css (Tailwind CSS v4)"]
-    Layout --> Page["app/page.tsx (Home Page)"]
-    Page --> Assets["public/*.svg & app/favicon.ico"]
-    Styles --> PostCSS["postcss.config.mjs (@tailwindcss/postcss)"]
+    subgraph Clients
+      WEB["Next.js 16 Web App (Implemented: Landing)"]
+      EXT["Chrome Extension MV3 (Planned)"]
+    end
+
+    subgraph Backend["FastAPI Modular Monolith (Planned)"]
+      REST["REST /api/v1 — Auth, CORS, Limits, Idempotency"]
+      JOBS["Background Extraction Jobs"]
+      ENGINE["AI Engine: Parser → Chunker → Extractor → Memory → Retriever → Compressor"]
+      PROV["Isolated Provider Adapters"]
+    end
+
+    DB[("PostgreSQL 17 + pgvector (Planned)")]
+    LLM["OpenAI & Gemini APIs (Planned)"]
+
+    WEB -->|"HTTPS + JWT"| REST
+    EXT -->|"HTTPS + API Token"| REST
+    REST --> JOBS --> ENGINE
+    REST --> ENGINE
+    ENGINE --> DB
+    ENGINE --> PROV --> LLM
 ```
 
-### Architectural Notes
-- **Routing:** Uses the Next.js App Router (`app/` directory). Currently only the root route `/` (`app/page.tsx`) exists.
-- **Layout & Fonts:** `app/layout.tsx` wraps all routes, binds CSS font variables `--font-geist-sans` and `--font-geist-mono` on `<html>`, and sets document metadata.
-- **Styling:** `app/globals.css` loads Tailwind CSS v4 (`@import "tailwindcss";`) and maps `@theme inline` tokens to `:root` CSS variables supporting light and dark color schemes.
-- **Configuration:** [`next.config.ts`](./next.config.ts) currently exports an empty `NextConfig` object with Next.js defaults.
+### Core Architectural Principles
+- **Contract-first boundary:** Clients communicate exclusively over `/api/v1` using `snake_case` JSON matching TypeScript Zod schemas and Python Pydantic v2 models without mapping layers.
+- **Provider independence:** Vendor SDKs live solely inside `providers/`; saved capsules are plain JSON and deterministic Markdown.
+- **Immutable snapshots:** Editing project memories never mutates previously saved `capsule_versions`, preventing context drift during later transfers.
+
+---
+
+## Technology Stack
+
+### Implemented Frontend & Tooling (Verified in `package.json`)
+
+| Category | Technology | Declared Version | Role |
+| :--- | :--- | :--- | :--- |
+| **Framework** | [Next.js](https://nextjs.org/) | `16.3.4` | App Router, static prerendering, metadata/OG routes |
+| **UI Runtime** | [React](https://react.dev/) & `react-dom` | `19.2.8` | Server and Client Component rendering |
+| **Language** | [TypeScript](https://www.typescriptlang.org/) | `^5` (`strict: true`) | Static type safety and `@/*` path aliases |
+| **Styling** | [Tailwind CSS](https://tailwindcss.com/) & `@tailwindcss/postcss` | `^4` | Utility CSS and semantic theme tokens |
+| **UI Primitives** | [Base UI](https://base-ui.com/) & [shadcn/ui](https://ui.shadcn.com/) | `@base-ui/react ^1.10.0` | Accessible Accordion, Button, Card, Sheet, Tabs, Tooltip |
+| **Animation** | [Motion](https://motion.dev/) | `^15.0.3` | `LazyMotion` (`domMax`), layout transitions, reduced-motion support |
+| **Icons & Theme** | `lucide-react`, `next-themes` | `^1.96.0`, `^0.4.6` | Vector icons and light/dark/system theme persistence |
+| **Validation** | [Zod](https://zod.dev/) | `^4.6.7` | Strict runtime schemas for `ContextCapsule` and `MemoryItem` |
+| **Linting & Pkg** | [ESLint](https://eslint.org/), [pnpm](https://pnpm.io/) | `^9`, `12.29.0` | Flat ESLint config (`eslint-config-next`) and deterministic lockfile |
+
+### Planned Backend, Storage & QA Stack (Documented in `docs/`)
+
+| Layer | Planned Technologies | Spec Source |
+| :--- | :--- | :--- |
+| **Backend API** | Python 3.11+ (`uv`), FastAPI, Pydantic v2, SQLAlchemy 2.0 async (`asyncpg`), Alembic | [`docs/BACKEND.md`](./docs/BACKEND.md) |
+| **Database** | PostgreSQL 17, `pgvector` ≥ 0.8 (1536-dim HNSW cosine + English FTS) | [`docs/DATABASE.md`](./docs/DATABASE.md) |
+| **AI & Auth** | `tiktoken` (`o200k_base`), `openai`, `google-genai`, `pyjwt` (HS256), `argon2-cffi` | [`docs/BACKEND.md`](./docs/BACKEND.md) |
+| **Testing & QA** | Vitest, Testing Library, Playwright, `@axe-core/playwright`, `pytest`, `ruff`, `mypy` | [`docs/TESTING_AND_QA.md`](./docs/TESTING_AND_QA.md) |
+
+---
+
+## How It Works / Workflow
+
+```mermaid
+flowchart LR
+    A["01 · Ingest — Paste or ChatGPT JSON"] --> B["02 · Extract — Chunked structured memory"]
+    B --> C["03 · Organize — Dedupe, supersede & version"]
+    C --> D["04 · Transfer — Task-scoped JSON / Markdown"]
+```
+
+1. **Ingest:** Accept pasted transcripts, ChatGPT tree exports, or message arrays; run best-effort secret redaction and SHA-256 deduplication.
+2. **Extract:** Chunk messages (`8,000` tokens with overlap), prompt without tools treating transcript text strictly as untrusted data, and verify verbatim source excerpts.
+3. **Organize:** Merge duplicates, supersede outdated architecture/decisions while preserving `user_edited` items, and snapshot immutable `capsule_versions` (`v1`, `v2`, …).
+4. **Transfer:** Keep project goals, constraints, conventions, and all active decisions while ranking remaining memories by `workflow_intent` for `dry_run` export or live provider transfer.
 
 ---
 
@@ -130,338 +170,200 @@ flowchart LR
 ```text
 capsule-ai/
 ├── app/
-│   ├── favicon.ico          # Application favicon
-│   ├── globals.css          # Tailwind CSS v4 import and theme CSS variables
-│   ├── layout.tsx           # RootLayout, Geist fonts, and global metadata
-│   └── page.tsx             # Root route ("/") starter page component
-├── public/
-│   ├── file.svg             # Default starter SVG icon
-│   ├── globe.svg            # Default starter SVG icon
-│   ├── next.svg             # Next.js logo asset
-│   ├── vercel.svg           # Vercel logomark asset
-│   └── window.svg           # Default starter SVG icon
-├── .gitignore               # Git ignore rules (node_modules, .next, .env*, debug logs)
-├── AGENTS.md                # Next.js 16 agent rules referencing local next docs
-├── CLAUDE.md                # Imports AGENTS.md (@AGENTS.md)
-├── eslint.config.mjs        # ESLint 9 flat config (Next.js Core Web Vitals + TS)
-├── next.config.ts           # Next.js configuration (default empty NextConfig)
-├── package.json             # Project manifest, scripts, and dependencies
-├── pnpm-lock.yaml           # Deterministic pnpm lockfile (lockfileVersion: 9.0)
-├── postcss.config.mjs       # PostCSS configuration enabling @tailwindcss/postcss
-├── README.md                # Project documentation (this file)
-└── tsconfig.json            # TypeScript compiler configuration (strict mode, @/* alias)
+│   ├── favicon.ico               # Default application icon
+│   ├── globals.css               # Light (#FAFAF9) & Dark (#0C0C0C) semantic CSS tokens
+│   ├── icon.svg                  # Geometric Capsule vector favicon
+│   ├── layout.tsx                # Geist / Geist_Mono fonts, metadata, theme & motion providers
+│   ├── opengraph-image.tsx       # Dynamic Open Graph social preview image
+│   ├── page.tsx                  # Landing page Server Component composition
+│   ├── robots.ts                 # Robots metadata route
+│   └── sitemap.ts                # Dynamic sitemap route
+├── components/
+│   ├── layout/                   # Navbar, MobileMenu (Sheet), Footer
+│   ├── motion/                   # Reveal (IntersectionObserver + noscript safe)
+│   ├── providers/                # ThemeProvider, MotionProvider (LazyMotion domMax)
+│   ├── sections/                 # Hero, Problem, HowItWorks, PipelinePanels,
+│   │                             # Engineering, ArchitectureDiagram, BuiltVsPlanned,
+│   │                             # Faq, FinalCta
+│   ├── shared/                   # CapsuleMark, Container, Section, SectionHeading, ThemeToggle
+│   └── ui/                       # shadcn/ui Base UI components (accordion, badge, button, etc.)
+├── content/
+│   ├── architecture.ts           # Architecture nodes, stack, engineering decisions, status items
+│   ├── faq.ts                    # 5 verified FAQ entries
+│   └── landing-page.ts           # Hero, problem, 4-stage demo messages/capsule, CTA copy
+├── docs/                         # Full system, API, backend, DB, component & QA specifications
+├── lib/
+│   ├── motion.ts                 # Centralized animation durations, easings, and variants
+│   └── utils.ts                  # Re-exports cn()
+├── public/                       # Default Next.js SVG assets
+├── types/
+│   └── capsule.ts                # Zod schemas & inferred TypeScript types
+├── AGENTS.md / CLAUDE.md         # Next.js 16 agent rules
+├── components.json               # shadcn/ui Base UI configuration (base-nova)
+├── eslint.config.mjs             # ESLint 9 flat config
+├── next.config.ts                # Next.js configuration
+├── package.json                  # Project manifest and scripts
+├── pnpm-lock.yaml                # Deterministic pnpm lockfile (lockfileVersion: '9.0')
+├── postcss.config.mjs            # PostCSS plugin for Tailwind CSS v4
+└── tsconfig.json                 # Strict TypeScript config (@/* alias)
 ```
-
-> **Generated / Ignored Directories:** `.next/`, `node_modules/`, and `next-env.d.ts` are generated locally during install/build/dev and are ignored by Git (see [`.gitignore`](./.gitignore)).
 
 ---
 
-## Prerequisites
+## Installation and Setup
 
-Ensure the following tools are installed before setting up the project:
+### Prerequisites
 
 | Tool | Recommended / Verified Version | Notes |
 | :--- | :--- | :--- |
-| **Node.js** | `v24.19.0` (verified in workspace) | `@types/node` `^20` is declared; use a modern Node.js version compatible with Next.js `16.3.4` |
-| **pnpm** | `12.29.0` (verified in workspace) | Required official package manager (`pnpm-lock.yaml` uses `lockfileVersion: '9.0'`) |
-| **Git** | Any recent version | Required for version control and collaboration |
+| **Node.js** | `v24.19.0` (verified) / `24 LTS` | Required for Next.js `16.3.4` |
+| **pnpm** | `12.29.0` (verified) | Official package manager (`lockfileVersion: '9.0'`) |
+| **Git** | Any recent version | Required for cloning and version control |
 
-Verify your installed versions:
+### Setup Steps
 
-```bash
-node -v
-pnpm -v
-git --version
-```
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/def-hrithik/Capsule-Ai.git
+   cd Capsule-Ai
+   ```
 
----
+2. **Ensure `pnpm` `12.29.0` is available:**
+   ```bash
+   corepack enable
+   corepack prepare pnpm@12.29.0 --activate
+   pnpm -v
+   ```
 
-## Installation & Setup
+3. **Install dependencies reproducibly from `pnpm-lock.yaml`:**
+   ```bash
+   pnpm install --frozen-lockfile
+   ```
 
-Follow these steps to set up Capsule AI locally:
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/def-hrithik/Capsule-Ai.git
-cd Capsule-Ai
-```
-
-### 2. Install `pnpm` (If Not Installed)
-
-If `pnpm` is not available on your machine, install version `12.29.0` using one of the official methods:
-
-```bash
-# Option A: Using Corepack (bundled with Node.js)
-corepack enable
-corepack prepare pnpm@12.29.0 --activate
-
-# Option B: Using npm globally
-npm install -g pnpm@12.29.0
-```
-
-Verify the active version:
-
-```bash
-pnpm -v
-# Expected: 12.29.0
-```
-
-### 3. Install Dependencies
-
-Install dependencies strictly from `pnpm-lock.yaml`:
-
-```bash
-pnpm install --frozen-lockfile
-```
-
-For normal local installs when updating or pulling branches:
-
-```bash
-pnpm install
-```
-
-### 4. Start the Development Server
-
-```bash
-pnpm dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser to view the application. Editing [`app/page.tsx`](./app/page.tsx) automatically reloads the page via Fast Refresh.
+4. **Start the development server:**
+   ```bash
+   pnpm dev
+   ```
+   Visit [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
 ## Environment Variables
 
-**Current Status:** No environment variables are required or configured in the current codebase, and no `.env.example` file exists in the repository.
+### Current Frontend
+No environment variables or `.env` files are required to run the landing page locally. An optional `NEXT_PUBLIC_SITE_URL` variable is supported by [`app/layout.tsx`](./app/layout.tsx) and [`app/sitemap.ts`](./app/sitemap.ts) (defaults to `http://localhost:3000`).
 
-### Safe Configuration Practices (For Future Features)
-- [`.gitignore`](./.gitignore) ignores all `.env*` files so local secrets are never committed to Git.
-- When environment variables are introduced (for example, AI provider API keys or database URLs):
-  1. Store local secrets in `.env.local` (never commit `.env.local`).
-  2. Document all required variable names with placeholder values in a committed `.env.example` file.
-  3. Prefix client-exposed variables with `NEXT_PUBLIC_` only when safe for browser bundles; keep API keys and credentials server-only.
+### Planned Configuration (Documented in `docs/`, Not Yet Active)
+No `.env.example` file is committed yet. [`.gitignore`](./.gitignore) ignores all `.env*` files. When the workspace routes and FastAPI backend are implemented, the following variables are planned:
+- **Frontend ([`docs/DEVELOPMENT_GUIDELINES.md`](./docs/DEVELOPMENT_GUIDELINES.md) §3.1):** `NEXT_PUBLIC_API_MODE` (`mock` | `live`), `NEXT_PUBLIC_API_URL` (`http://localhost:8000/api/v1`).
+- **Backend ([`docs/BACKEND.md`](./docs/BACKEND.md) §3):** `APP_ENV`, `DATABASE_URL` (`postgresql+asyncpg://...`), `JWT_SECRET`, `CORS_ORIGINS`, `LLM_PROVIDER`, `EMBEDDING_PROVIDER`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `EMBEDDING_DIM` (`1536`).
 
 ---
 
 ## Running the Application
 
-### Development Mode
-
-Starts the Next.js development server with hot reload on `http://localhost:3000`:
-
-```bash
-pnpm dev
-```
-
-### Production Build & Server
-
-Compile and optimize the application for production, then start the Next.js production server:
-
-```bash
-pnpm build
-pnpm start
-```
-
-### Linting
-
-Run ESLint across the codebase using [`eslint.config.mjs`](./eslint.config.mjs):
-
-```bash
-pnpm lint
-```
-
----
-
-## Available Scripts
-
-The following scripts are defined in [`package.json`](./package.json):
+### Available Scripts (Verified in `package.json`)
 
 | Command | Underlying Script | Description |
 | :--- | :--- | :--- |
-| `pnpm dev` | `next dev` | Runs the Next.js development server on port `3000` |
-| `pnpm build` | `next build` | Creates an optimized production build in `.next/` |
-| `pnpm start` | `next start` | Serves the compiled production build (requires `pnpm build` first) |
-| `pnpm lint` | `eslint` | Runs ESLint with Next.js Core Web Vitals and TypeScript rules |
+| `pnpm dev` | `next dev` | Starts the Next.js development server on `http://localhost:3000` |
+| `pnpm build` | `next build` | Builds and statically prerenders the production bundle into `.next/` |
+| `pnpm start` | `next start` | Serves the compiled production build (run `pnpm build` first) |
+| `pnpm lint` | `eslint` | Runs ESLint 9 across the repository |
 
-> **Note:** No `test`, `typecheck`, or `format` scripts are currently defined in [`package.json`](./package.json). You can run TypeScript type checking directly without modifying `package.json` via:
-> ```bash
-> pnpm exec tsc --noEmit
-> ```
+### Type Checking & Strict Lint Verification
+
+```bash
+pnpm exec next typegen
+pnpm exec tsc --noEmit
+pnpm exec eslint . --max-warnings 0
+pnpm build
+```
+
+> **Note:** Automated test scripts (`test`, `e2e`) from [`docs/TESTING_AND_QA.md`](./docs/TESTING_AND_QA.md) are planned and not yet configured in [`package.json`](./package.json).
 
 ---
 
 ## Package Management (pnpm)
 
-Capsule AI officially migrated from `npm` to **pnpm** (`12.29.0`) in commit `cd9b5d0` (`chore: migrate from npm to pnpm`), removing `package-lock.json` and adding `pnpm-lock.yaml`. All collaborators **must** use `pnpm` exclusively.
-
-### Common pnpm Commands
+Capsule AI migrated from `npm` to **pnpm** (`12.29.0`) in commit `cd9b5d0`, replacing `package-lock.json` with [`pnpm-lock.yaml`](./pnpm-lock.yaml).
 
 ```bash
-# Install all dependencies from pnpm-lock.yaml
-pnpm install
-
-# Start the development server
-pnpm dev
-
-# Build the application for production
-pnpm build
-
-# Start the production server
-pnpm start
-
-# Add a runtime dependency
-pnpm add <package>
-
-# Add a development-only dependency
-pnpm add -D <package>
-
-# Remove a dependency
-pnpm remove <package>
+pnpm install                # Install dependencies from pnpm-lock.yaml
+pnpm add <package>          # Add a runtime dependency
+pnpm add -D <package>       # Add a development dependency
+pnpm remove <package>       # Remove a dependency
 ```
 
-### Why Capsule AI Uses pnpm
-- **Disk Efficiency & Speed:** pnpm stores packages in a global content-addressable store and links them into `node_modules` using hard links/symlinks instead of duplicating files per project.
-- **Strict Dependency Isolation:** Unlike `npm` and classic `yarn`, pnpm creates a non-flat `node_modules` structure so code cannot accidentally import undeclared transitive ("phantom") dependencies.
-- **Reproducible Builds:** `pnpm-lock.yaml` (`lockfileVersion: '9.0'`) guarantees identical dependency resolution across developer machines and CI environments.
-
-### Key Files Explained
-- **`package.json`:** Declares project metadata (`name`, `version`, `private`), runnable `scripts`, and direct `dependencies` / `devDependencies` version ranges.
-- **`pnpm-lock.yaml`:** Records the exact resolved version, peer dependency context, and SHA-512 integrity hash of every direct and transitive package. Always commit changes to `pnpm-lock.yaml` alongside `package.json` updates.
-- **`packageManager` Field:** In Node.js/Corepack workflows, `"packageManager": "pnpm@12.29.0"` in `package.json` pins the exact package manager binary and version for all contributors.
-  - **Current Repository State:** [`package.json`](./package.json) does **not** currently define a `packageManager` field. Until it is added, collaborators should manually verify they are running `pnpm` `12.29.0` (`pnpm -v`).
-
-### Do Not Mix Package Managers or Lockfiles
-**Never** run `npm install`, `yarn install`, or `bun install` in this repository, and never commit `package-lock.json` or `yarn.lock`:
-- Mixing lockfiles causes conflicting dependency trees between developers and CI.
-- `npm` and `yarn` hoist packages differently than `pnpm`, hiding missing dependency declarations that fail under `pnpm` strict mode.
-- Multiple lockfiles create unnecessary merge conflicts and stale security audit states.
+- **`package.json`:** Declares project metadata, scripts, and direct dependency ranges. *(Note: `package.json` does not currently set a `packageManager` field; verify `pnpm -v` matches `12.29.0` manually.)*
+- **`pnpm-lock.yaml`:** Locks exact resolved versions (`lockfileVersion: '9.0'`) and integrity hashes. Always commit lockfile updates alongside `package.json`.
+- **Do not mix package managers:** Never run `npm install`, `yarn install`, or `bun install`, and never commit `package-lock.json` or `yarn.lock`, as mixing lockfiles causes dependency drift and phantom-dependency inconsistencies.
 
 ---
 
-## Git Workflow
+## API and Architecture Documentation
 
-### Branch Overview
-Verified branches currently tracked in the repository:
-- `main` (`origin/main`) – Primary baseline branch.
-- `hrithik` (`origin/hrithik`) – Active development branch.
+The backend REST API is **not yet implemented in code**. Full specifications for the planned platform live in [`docs/`](./docs/):
 
-### Recommended Workflow
+| Document | Scope |
+| :--- | :--- |
+| [`docs/SYSTEM_ARCHITECTURE.md`](./docs/SYSTEM_ARCHITECTURE.md) | High-level topology, ingestion/transfer sequences, token economics, failure modes |
+| [`docs/API_SPECIFICATION.md`](./docs/API_SPECIFICATION.md) | REST `/api/v1` contract (`auth`, `projects`, `conversations`, `jobs`, `memories`, `capsules`, `transfer`), idempotency, error envelopes |
+| [`docs/BACKEND.md`](./docs/BACKEND.md) | FastAPI layout, AI engine (`parser`, `chunker`, `extractor`, `memory_service`, `retriever`, `compressor`), provider adapters |
+| [`docs/DATABASE.md`](./docs/DATABASE.md) | PostgreSQL 17 + `pgvector` schema, HNSW index, immutable `capsule_versions` trigger, hybrid search SQL |
+| [`docs/COMPONENTS.md`](./docs/COMPONENTS.md) | Frontend component contracts for landing, `/workspace`, and `/transfer` |
+| [`docs/DEVELOPMENT_GUIDELINES.md`](./docs/DEVELOPMENT_GUIDELINES.md) | TypeScript strictness, Zod contract alignment, secret redaction patterns, Git rules |
+| [`docs/IMPLEMENTATION_PLAN.md`](./docs/IMPLEMENTATION_PLAN.md) | Two-week build schedule, mock-to-live swap, Day 13 evaluation criteria, Phase 5 Chrome extension |
+| [`docs/TESTING_AND_QA.md`](./docs/TESTING_AND_QA.md) | Unit, contract, integration, and 6-width Playwright + axe-core verification plan |
+| [`docs/SKILLS.md`](./docs/SKILLS.md) | Agent guardrails and task execution loop |
 
-1. **Sync with the remote branch:**
+---
+
+## Demo and Screenshots
+
+- **Interactive Demo:** Run `pnpm dev` and open [http://localhost:3000/#how-it-works](http://localhost:3000/#how-it-works) to step through the 4-stage pipeline simulation (`Ingest`, `Extract`, `Organize`, `Transfer`), inspect source provenance, toggle light/dark themes, and export the example `ContextCapsule` JSON.
+- **Static Screenshots:** No application screenshots are currently committed under `public/`.
+
+---
+
+## Roadmap
+
+Based on [`docs/IMPLEMENTATION_PLAN.md`](./docs/IMPLEMENTATION_PLAN.md):
+
+- [x] **Landing Page & Interactive Pipeline Demo** — Completed in Next.js 16 + Tailwind v4 + Motion + Base UI
+- [ ] **Frontend Workspace & Transfer Views** — Implement `/login`, `/workspace`, `/transfer`, and mock/HTTP `capsuleApi` clients
+- [ ] **FastAPI Backend & PostgreSQL + `pgvector`** — Database migrations, auth/isolation, ingestion, async extraction jobs, and immutable capsule versioning
+- [ ] **LLM Provider Integration & Evaluation** — OpenAI and Gemini extraction/transfer adapters plus fidelity evaluation on real transcripts
+- [ ] **Chrome Extension (Manifest V3)** — Side panel capture and click-only composer injection
+
+---
+
+## Contributing Guidelines
+
+1. Branch from `main` using descriptive names (`feat/...`, `fix/...`, `docs/...`, `chore/...`).
+2. Use `pnpm` (`12.29.0`) exclusively for all dependency changes and scripts.
+3. Follow strict TypeScript (`strict: true`, no `any`) and semantic CSS token rules (no hardcoded colors in components).
+4. Run verification before opening a pull request:
    ```bash
-   git checkout main
-   git pull origin main
-   ```
-
-2. **Create a descriptive feature or fix branch:**
-   ```bash
-   git checkout -b feat/<short-description>
-   # Examples: feat/chat-ui, fix/layout-styles, docs/update-readme
-   ```
-
-3. **Make focused commits using Conventional Commits** (matching existing history such as `chore: migrate from npm to pnpm`):
-   ```bash
-   git status
-   git add <files>
-   git commit -m "feat: describe your change concisely"
-   ```
-
-4. **Verify before pushing:**
-   ```bash
-   pnpm lint
+   pnpm exec next typegen
    pnpm exec tsc --noEmit
+   pnpm exec eslint . --max-warnings 0
    pnpm build
    ```
+5. Use Conventional Commits (e.g., `feat: ...`, `fix: ...`, `docs: ...`, `chore: ...`).
 
-5. **Push and open a Pull Request:**
-   ```bash
-   git push -u origin feat/<short-description>
-   ```
-   Open a Pull Request targeting `main` (or the agreed integration branch) with a clear summary of changes, verification commands run, and screenshots for any UI updates.
+> **Note:** Standalone `CONTRIBUTING.md` and `CODE_OF_CONDUCT.md` files have not been added yet.
 
 ---
 
-## Development Guidelines
-
-- **TypeScript Strictness:** `tsconfig.json` enables `"strict": true`. Avoid `any`; define explicit interfaces/types for props, API payloads, and state.
-- **Path Aliases:** Use `@/*` (mapped to the project root `./*` in `tsconfig.json`) for clean module imports.
-- **Next.js 16 Conventions:** As noted in [`AGENTS.md`](./AGENTS.md), Next.js `16.3.4` introduces breaking changes relative to older Next.js versions. Consult `node_modules/next/dist/docs/` (available after `pnpm install`) or the official Next.js 16 documentation before implementing new App Router APIs.
-- **Styling:** Place global theme tokens and Tailwind v4 directives in [`app/globals.css`](./app/globals.css) and use Tailwind utility classes in components. Ensure both light and dark color schemes remain legible.
-- **Linting Compliance:** Do not bypass ESLint rules from `eslint-config-next/core-web-vitals` or `eslint-config-next/typescript` without clear justification.
-- **Clean Commits:** Never commit `.env*`, `.next/`, `node_modules/`, `package-lock.json`, `yarn.lock`, or debug logs.
-
----
-
-## Testing & Deployment
-
-### Testing
-- **Current Status:** No unit, integration, or end-to-end testing framework (such as Vitest, Jest, or Playwright) is currently installed or configured in `package.json`.
-- **Current Pre-Merge Verification Checklist:**
-  ```bash
-  pnpm lint
-  pnpm exec tsc --noEmit
-  pnpm build
-  ```
-
-### Deployment
-- **Current Status:** No CI/CD workflows (e.g., `.github/workflows/`) or container definitions (`Dockerfile`) exist in the repository yet.
-- **Standard Next.js Production Deployment:**
-  1. Install production/workspace dependencies reproducibly:
-     ```bash
-     pnpm install --frozen-lockfile
-     ```
-  2. Build and start the server:
-     ```bash
-     pnpm build
-     pnpm start
-     ```
-- **Vercel Deployment:** As a Next.js App Router project (`.vercel` is already listed in `.gitignore`), Capsule AI can be deployed directly to the [Vercel Platform](https://vercel.com/new) with `pnpm` automatically detected via `pnpm-lock.yaml`. See the [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for details.
-
----
-
-## Troubleshooting
-
-| Issue | Likely Cause | Resolution |
-| :--- | :--- | :--- |
-| `package-lock.json` created accidentally | `npm install` was run instead of `pnpm` | Delete `package-lock.json`, remove `node_modules`, and run `pnpm install --frozen-lockfile` |
-| `pnpm: command not found` | `pnpm` is not installed or not on `PATH` | Run `corepack enable` and `corepack prepare pnpm@12.29.0 --activate` (or `npm install -g pnpm@12.29.0`) |
-| Lockfile version mismatch error | Older `pnpm` version incompatible with `lockfileVersion: '9.0'` | Upgrade to `pnpm@12.29.0` and re-run `pnpm install` |
-| Port `3000` already in use | Another dev server is listening on port `3000` | Stop the existing process or run `pnpm dev -- -p 3001` |
-| Stale build or type errors in `.next/` | Cached `.next` artifacts after dependency/file changes | Delete `.next/` and restart with `pnpm dev` or `pnpm build` |
-| Missing `node_modules/next/dist/docs/` | Dependencies not installed yet | Run `pnpm install` first |
-
----
-
-## Contributing
-
-Contributions from team members and external contributors are welcome.
-
-1. Fork or branch from the latest `main` branch.
-2. Use `pnpm` (`12.29.0`) for all dependency and script execution.
-3. Follow the TypeScript, Tailwind CSS v4, and ESLint conventions in the repository.
-4. Keep `pnpm-lock.yaml` updated only when intentionally modifying dependencies in `package.json`.
-5. Run `pnpm lint`, `pnpm exec tsc --noEmit`, and `pnpm build` before opening a Pull Request.
-6. Provide a concise PR description explaining what changed, why, and how it was verified.
-
-> **Note:** A standalone `CONTRIBUTING.md` or `CODE_OF_CONDUCT.md` file has not yet been added to the repository.
-
----
-
-## Roadmap, License & Acknowledgements
-
-### Roadmap
-No formal product roadmap file is committed to the repository yet. Based on the current starter codebase, immediate foundational next steps include:
-- Adding `"packageManager": "pnpm@12.29.0"` to `package.json` to enforce package manager version consistency via Corepack.
-- Replacing starter branding, metadata (`app/layout.tsx`), and landing UI (`app/page.tsx`) with Capsule AI's application views.
-- Establishing automated testing (e.g., Vitest / Playwright) and CI checks (GitHub Actions for `pnpm lint` and `pnpm build`).
-- Adding `.env.example` and documenting service integrations as backend/AI features are introduced.
-- Adding a formal `LICENSE` file and `CONTRIBUTING.md` if the repository transitions from private to open-source.
+## License and Acknowledgements
 
 ### License
-**Unverified / Not Specified:** No `LICENSE` file exists in the repository, and [`package.json`](./package.json) sets `"private": true` without a `"license"` field. Until an explicit license is added, all rights are reserved by the repository owner.
+**Not Specified:** [`package.json`](./package.json) sets `"private": true`, and no `LICENSE` file currently exists in the repository. All rights remain reserved by the repository owner until an explicit license is added.
 
 ### Acknowledgements
-- [Next.js](https://nextjs.org/) and [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app) — Application framework and initial project scaffold.
-- [Vercel](https://vercel.com/) & [Geist Font](https://vercel.com/font) — Hosting platform integration and `Geist` / `Geist_Mono` typography.
-- [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/), and [pnpm](https://pnpm.io/) — Core runtime, type system, styling, and package management tools.
+- [Next.js](https://nextjs.org/), [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), and [Tailwind CSS](https://tailwindcss.com/)
+- [Base UI](https://base-ui.com/) & [shadcn/ui](https://ui.shadcn.com/) — Accessible component primitives
+- [Motion](https://motion.dev/) & [Lucide](https://lucide.dev/) — Animation primitives and iconography
+- [Vercel Geist](https://vercel.com/font) — `Geist` and `Geist_Mono` typography
+- [pnpm](https://pnpm.io/) — Fast, strict package management

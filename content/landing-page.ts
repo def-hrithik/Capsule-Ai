@@ -54,8 +54,8 @@ export const NAV_LINKS: readonly NavLinkItem[] = [
 ] as const;
 
 export const NAV_CTA = {
-  label: "View demo",
-  href: "#how-it-works",
+  label: "Open workspace",
+  href: "/workspace",
 } as const;
 
 export const HERO_CONTENT = {
@@ -63,12 +63,12 @@ export const HERO_CONTENT = {
   supportingText:
     "Turn long AI conversations into structured project memory you can reuse across AI workflows.",
   primaryCta: {
-    label: "Explore demo",
-    href: "#how-it-works",
+    label: "Open workspace",
+    href: "/workspace",
   },
   secondaryCta: {
-    label: "Explore architecture",
-    href: "#engineering",
+    label: "Explore demo",
+    href: "#how-it-works",
   },
   preview: {
     projectName: "E-Commerce Platform",
@@ -294,7 +294,7 @@ export const FINAL_CTA_CONTENT = {
   supportingText:
     "Give your AI workflows the continuity your projects deserve.",
   primaryCta: {
-    label: "Explore demo",
-    href: "#how-it-works",
+    label: "Open workspace",
+    href: "/workspace",
   },
 } as const;

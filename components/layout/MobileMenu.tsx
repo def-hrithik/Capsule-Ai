@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { Menu } from "lucide-react";
 import { cn } from "cn";
 import { CapsuleMark } from "@/components/shared/CapsuleMark";
@@ -82,7 +83,7 @@ export function MobileMenu({ activeSection }: MobileMenuProps) {
         <Separator />
 
         <div className="p-4">
-          <a
+          <Link
             href={NAV_CTA.href}
             onClick={handleLinkClick}
             className={cn(
@@ -91,7 +92,7 @@ export function MobileMenu({ activeSection }: MobileMenuProps) {
             )}
           >
             {NAV_CTA.label}
-          </a>
+          </Link>
         </div>
       </SheetContent>
     </Sheet>

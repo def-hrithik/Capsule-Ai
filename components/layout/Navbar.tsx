@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { cn } from "cn";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { CapsuleMark } from "@/components/shared/CapsuleMark";
@@ -96,7 +97,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-1.5 sm:gap-2">
           <ThemeToggle />
-          <a
+          <Link
             href={NAV_CTA.href}
             className={cn(
               buttonVariants({ size: "default" }),
@@ -104,7 +105,7 @@ export function Navbar() {
             )}
           >
             {NAV_CTA.label}
-          </a>
+          </Link>
           <MobileMenu activeSection={activeSection} />
         </div>
       </Container>

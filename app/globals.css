@@ -18,15 +18,15 @@
 
   --foreground: #171717;
   --foreground-secondary: #5F5F5A;
-  --muted: #858580;
+  --muted: #686863;
 
   --primary: #2F5BEA;
   --primary-hover: #2449C7;
   --primary-foreground: #FFFFFF;
 
-  --success: #15856D;
-  --warning: #A86F17;
-  --error: #C74646;
+  --success: #10705B;
+  --warning: #925E0E;
+  --error: #B83838;
 
   /* shadcn/ui semantic bridge */
   --card: var(--surface);
@@ -54,7 +54,7 @@
 
   --foreground: #EDEDED;
   --foreground-secondary: #A3A3A3;
-  --muted: #737373;
+  --muted: #8C8C8C;
 
   --primary: #8AA4FF;
   --primary-hover: #A1B5FF;

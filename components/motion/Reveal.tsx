@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import * as m from "motion/react-m";
+import { useReducedMotion } from "motion/react";
 import { cn } from "cn";
 import { MOTION_VIEWPORT, revealVariants } from "@/lib/motion";
 
@@ -14,6 +15,7 @@ export interface RevealProps {
 }
 
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
+  const shouldReduceMotion = useReducedMotion() ?? false;
   const forceVisible = React.useSyncExternalStore(
     emptySubscribe,
     () => !("IntersectionObserver" in window),
@@ -23,9 +25,9 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
   return (
     <m.div
       data-reveal=""
-      initial="hidden"
+      initial={shouldReduceMotion ? false : "hidden"}
       whileInView="visible"
-      animate={forceVisible ? "visible" : undefined}
+      animate={shouldReduceMotion || forceVisible ? "visible" : undefined}
       viewport={MOTION_VIEWPORT}
       variants={revealVariants}
       transition={{ delay }}

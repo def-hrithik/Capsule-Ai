@@ -396,7 +396,11 @@ export function PipelineCapsulePanel({
                   </Button>
                 </div>
               </div>
-              <pre className="max-h-96 overflow-auto rounded-[10px] border border-border bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground">
+              <pre
+                tabIndex={0}
+                aria-label="Capsule JSON example"
+                className="max-h-96 overflow-auto rounded-[10px] border border-border bg-background p-4 font-mono text-[13px] leading-relaxed text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
                 <code>{jsonString}</code>
               </pre>
             </m.div>

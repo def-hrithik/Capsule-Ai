@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
+import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SITE_METADATA } from "@/content/landing-page";
 import "./globals.css";
@@ -71,6 +72,7 @@ export default function RootLayout({
                 Skip to main content
               </a>
               {children}
+              <Toaster position="bottom-right" />
             </TooltipProvider>
           </MotionProvider>
         </ThemeProvider>

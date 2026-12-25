@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "cn";
 import { Reveal } from "@/components/motion/Reveal";
@@ -19,7 +20,7 @@ export function FinalCta() {
             </p>
           </div>
 
-          <a
+          <Link
             href={FINAL_CTA_CONTENT.primaryCta.href}
             className={cn(
               buttonVariants({ size: "lg" }),
@@ -28,7 +29,7 @@ export function FinalCta() {
           >
             <span>{FINAL_CTA_CONTENT.primaryCta.label}</span>
             <ArrowUpRight className="size-4" />
-          </a>
+          </Link>
         </div>
       </Reveal>
     </Section>

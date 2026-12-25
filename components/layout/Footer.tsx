@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { CapsuleMark } from "@/components/shared/CapsuleMark";
 import { Container } from "@/components/shared/Container";
@@ -5,6 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import { SITE_METADATA } from "@/content/landing-page";
 
 const FOOTER_LINKS = [
+  { label: "Workspace", href: "/workspace" },
   { label: "Problem", href: "#problem" },
   { label: "How it works", href: "#how-it-works" },
   { label: "Engineering", href: "#engineering" },
@@ -35,15 +37,25 @@ export function Footer() {
               aria-label="Footer navigation"
               className="flex flex-wrap gap-x-6 gap-y-2"
             >
-              {FOOTER_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="inline-flex min-h-11 items-center text-sm font-medium text-foreground-secondary transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {link.label}
-                </a>
-              ))}
+              {FOOTER_LINKS.map((link) =>
+                link.href.startsWith("/") ? (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="inline-flex min-h-11 items-center text-sm font-medium text-foreground-secondary transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {link.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    className="inline-flex min-h-11 items-center text-sm font-medium text-foreground-secondary transition-colors duration-150 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {link.label}
+                  </a>
+                )
+              )}
             </nav>
           </div>
 

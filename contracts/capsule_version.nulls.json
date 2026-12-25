@@ -1,0 +1,38 @@
+{
+  "id": "550e8400-e29b-41d4-a716-446655440002",
+  "capsule_id": "550e8400-e29b-41d4-a716-446655440011",
+  "project_id": "550e8400-e29b-41d4-a716-446655440021",
+  "version": 1,
+  "workflow_intent": "",
+  "original_token_count": 0,
+  "token_count": 120,
+  "compression_ratio": 1,
+  "payload_json": {
+    "capsule_version": "1.0",
+    "project": {
+      "name": "Minimal Capsule",
+      "goal": "",
+      "constraints": []
+    },
+    "architecture": {},
+    "technical_decisions": [],
+    "current_tasks": [],
+    "conventions": [],
+    "workflow_intent": "",
+    "open_questions": [],
+    "memory": [
+      {
+        "id": "mem-null-1",
+        "type": "decision",
+        "content": "Keep strict contract schemas",
+        "key": null,
+        "rationale": null,
+        "confidence": null,
+        "task_status": null,
+        "status": "active",
+        "source": null
+      }
+    ]
+  },
+  "created_at": "2026-12-24T10:00:00Z"
+}

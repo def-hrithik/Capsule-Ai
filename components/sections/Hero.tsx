@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import * as m from "motion/react-m";
+import { useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "cn";
 import { Container } from "@/components/shared/Container";
@@ -10,6 +12,7 @@ import { MOTION_DURATION, MOTION_EASE, MOTION_STAGGER } from "@/lib/motion";
 
 export function Hero() {
   const { preview } = HERO_CONTENT;
+  const shouldReduceMotion = useReducedMotion() ?? false;
 
   return (
     <section
@@ -22,7 +25,7 @@ export function Hero() {
           <div className="flex min-w-0 flex-col items-start gap-5 lg:col-span-6">
             <m.h1
               id="hero-heading"
-              initial={{ opacity: 0, y: 16 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: MOTION_DURATION.hero,
@@ -34,7 +37,7 @@ export function Hero() {
             </m.h1>
 
             <m.p
-              initial={{ opacity: 0, y: 16 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: MOTION_DURATION.hero,
@@ -47,7 +50,7 @@ export function Hero() {
             </m.p>
 
             <m.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
                 duration: MOTION_DURATION.hero,
@@ -56,7 +59,7 @@ export function Hero() {
               }}
               className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:items-center sm:gap-5"
             >
-              <a
+              <Link
                 href={HERO_CONTENT.primaryCta.href}
                 className={cn(
                   buttonVariants({ size: "lg" }),
@@ -65,7 +68,7 @@ export function Hero() {
               >
                 <span>{HERO_CONTENT.primaryCta.label}</span>
                 <ArrowRight className="size-4" />
-              </a>
+              </Link>
 
               <a
                 href={HERO_CONTENT.secondaryCta.href}
@@ -78,7 +81,7 @@ export function Hero() {
           </div>
 
           <m.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: MOTION_DURATION.hero,
